@@ -32,7 +32,7 @@ namespace Training.DomainClasses
 
         public IEnumerable<Pet> AllCats()
         {
-            return ReturnAllThatSatisfy(pet => pet.species == Species.Cat);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Cat));
         }
 
         public IEnumerable<Pet> AllPetsSortedByName()
@@ -44,51 +44,42 @@ namespace Training.DomainClasses
 
         public IEnumerable<Pet> AllMice()
         {
-            return ReturnAllThatSatisfy(pet => pet.species == Species.Mouse);
-        }
-
-        private IEnumerable<Pet> ReturnAllThatSatisfy(Func<Pet, bool> condition)
-        {
-            foreach (var pet in _petsInTheStore)
-            {
-                if (condition(pet))
-                    yield return pet;
-            }
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Mouse));
         }
 
         public IEnumerable<Pet> AllFemalePets()
         {
-            return ReturnAllThatSatisfy(pet => pet.sex == Sex.Female);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.sex == Sex.Female));
         }
 
         public IEnumerable<Pet> AllCatsOrDogs()
         {
-            return ReturnAllThatSatisfy( pet => pet.species == Species.Cat || pet.species==Species.Dog);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Cat || pet.species==Species.Dog));
         }
 
         public IEnumerable<Pet> AllPetsButNotMice()
         {
-            return ReturnAllThatSatisfy(pet => pet.species != Species.Mouse);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species != Species.Mouse));
         }
 
         public IEnumerable<Pet> AllPetsBornAfter2010()
         {
-            return ReturnAllThatSatisfy(pet => pet.yearOfBirth > 2010);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.yearOfBirth > 2010));
         }
 
         public IEnumerable<Pet> AllDogsBornAfter2010()
         {
-            return ReturnAllThatSatisfy(pet => pet.species == Species.Dog && pet.yearOfBirth > 2010);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Dog && pet.yearOfBirth > 2010));
         }
 
         public IEnumerable<Pet> AllMaleDogs()
         {
-            return ReturnAllThatSatisfy(pet => pet.species == Species.Dog && pet.sex == Sex.Male);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Dog && pet.sex == Sex.Male));
         }
 
         public IEnumerable<Pet> AllPetsBornAfter2011OrRabbits()
         {
-            return ReturnAllThatSatisfy(pet => pet.species == Species.Rabbit || pet.yearOfBirth > 2011);
+            return _petsInTheStore.AllThatSatisfy((pet => pet.species == Species.Rabbit || pet.yearOfBirth > 2011));
         }
     }
 }
