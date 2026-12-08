@@ -67,6 +67,11 @@ namespace Training.DomainClasses
                 return pet.sex == _sex;
             }
         }
+
+        public static ICriteria<Pet> IsMale()
+        {
+            return new SexCriteria(Sex.Male);
+        }
     }
 
 
