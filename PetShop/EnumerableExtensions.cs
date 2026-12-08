@@ -12,7 +12,7 @@ public static class EnumerableExtensions
         }
     }
 
-    public static IEnumerable<TItem> AllThatSatisfy<TItem>(this IEnumerable<TItem> items, ICriteria<TItem> criterion)
+    public static IEnumerable<TItem> ThatSatisfy<TItem>(this IEnumerable<TItem> items, ICriteria<TItem> criterion)
     {
         foreach (var item in items)
         {
