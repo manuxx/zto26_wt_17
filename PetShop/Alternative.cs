@@ -1,17 +1,12 @@
 namespace Training.DomainClasses;
 
-public class Alternative<TItem> : ICriteria<TItem>
+public class Alternative<TItem> : BinaryCriteria<TItem>
 {
-    private readonly ICriteria<TItem> _leftCriteria;
-    private readonly ICriteria<TItem> _rightCriteria;
-
-    public Alternative(ICriteria<TItem> leftCriteria, ICriteria<TItem> rightCriteria)
+    public Alternative(ICriteria<TItem> leftCriteria, ICriteria<TItem> rightCriteria) : base(leftCriteria, rightCriteria)
     {
-        _leftCriteria = leftCriteria;
-        _rightCriteria = rightCriteria;
     }
 
-    public bool IsSatisfiedBy(TItem item)
+    public override bool IsSatisfiedBy(TItem item)
     {
         return _leftCriteria.IsSatisfiedBy(item) || _rightCriteria.IsSatisfiedBy(item);
     }
