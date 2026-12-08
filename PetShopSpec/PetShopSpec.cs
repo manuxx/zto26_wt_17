@@ -1,7 +1,8 @@
-﻿using System;
+﻿using Machine.Specifications;
+using Newtonsoft.Json.Linq;
+using System;
 using System.Collections.Generic;
 using Training.DomainClasses;
-using Machine.Specifications;
 using It = Machine.Specifications.It;
 
 namespace Training.Specificaton
@@ -234,7 +235,8 @@ namespace Training.Specificaton
         };
         private It should_be_able_to_find_all_pets_born_after_2010 = () =>
         {
-            var foundPets = subject.AllPetsBornAfter2010();
+            var criteria = Where<Pet>.HasAn(p => p.yearOfBirth).GreaterThan(2010);
+            var foundPets = subject.AllPets().ThatSatisfy(criteria); 
             foundPets.ShouldContainOnly(dog_Pluto, rabbit_Fluffy, mouse_Dixie, mouse_Jerry);
         };
         private It should_be_able_to_find_all_young_dogs = () =>
@@ -257,24 +259,29 @@ namespace Training.Specificaton
 
     internal class Where<TItem>
     {
-        public static Sthg<TItem,TProperty> HasAn<TProperty>(Func<TItem, TProperty> selector)
+        public static CriteriaBuilder<TItem,TProperty> HasAn<TProperty>(Func<TItem, TProperty> selector) 
         {
-            return new Sthg<TItem,TProperty>(selector);
+            return new CriteriaBuilder<TItem,TProperty>(selector);
         }
     }
 
-    internal class Sthg<TItem,TProperty>
+    internal class CriteriaBuilder<TItem,TProperty> 
     {
         private readonly Func<TItem, TProperty> _selector;
 
-        public Sthg(Func<TItem, TProperty> selector)
+        public CriteriaBuilder(Func<TItem, TProperty> selector)
         {
             _selector = selector;
         }
 
-        public ICriteria<TItem> EqualTo(TProperty cat)
+        public ICriteria<TItem> EqualTo(TProperty value)
         {
-            return new AnonymousCriteria<TItem>(p=>_selector(p).Equals(cat));
+            return new AnonymousCriteria<TItem>(p=>_selector(p).Equals(value));
+        }
+
+        public ICriteria<TItem> GreaterThan(IComparable<TProperty> value)
+        {
+            return new AnonymousCriteria<TItem>(p => value.CompareTo(_selector(p))<0);
         }
     }
 
